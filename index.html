@@ -506,6 +506,10 @@
             color: var(--text-muted);
         }
 
+        .exp-details.collapsed {
+            display: none;
+        }
+
         .exp-details ul {
             padding-right: 1.25rem;
             padding-left: 1.25rem;
@@ -625,13 +629,13 @@
             font-size: 0.98rem;
             color: #0f172a;
             cursor: pointer;
-            opacity: 0.6;
+            opacity: 0.65;
             transition: transform 0.18s, opacity 0.18s, box-shadow 0.18s;
             user-select: none;
         }
 
         .m-cell:hover {
-            opacity: 0.92;
+            opacity: 0.95;
             transform: scale(1.04);
         }
 
@@ -645,7 +649,7 @@
         .m-cell small {
             font-size: 0.65rem;
             font-weight: 600;
-            opacity: 0.82;
+            opacity: 0.85;
         }
 
         .c-low { background-color: #4ade80; }
@@ -708,160 +712,96 @@
             height: 100%;
             border-radius: 10px;
         }
-.certificates-carousel-shell {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 1.25rem 1rem;
-    background: var(--bg-card);
-    border-radius: 16px;
-    border: 1px solid var(--border-color);
-    box-shadow: var(--shadow-sm);
-    position: relative;
-}
 
-.certificates-viewport {
-    flex: 1;
-    min-width: 0;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    padding: 0.35rem 0.15rem;
-}
+        /* Certificates Carousel */
+        .certificates-carousel-shell {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.25rem 1rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
 
-.certificates-viewport::-webkit-scrollbar {
-    display: none;
-}
+        .certificates-viewport {
+            flex: 1;
+            min-width: 0;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 0.35rem 0.15rem;
+        }
 
-.certificates-track {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 1rem;
-    width: max-content;
-}
+        .certificates-viewport::-webkit-scrollbar {
+            display: none;
+        }
 
-.cert-card {
-    flex: 0 0 auto;
-    width: 280px;
-    height: 190px;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 2px solid var(--border-color);
-    box-shadow: var(--shadow-sm);
-    background: #fff;
-    cursor: pointer;
-    transition: var(--transition);
-}
+        .certificates-track {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 1rem;
+            width: max-content;
+        }
 
-.cert-card:hover {
-    transform: translateY(-3px) scale(1.02);
-    border-color: var(--accent);
-    box-shadow: var(--shadow-lg);
-}
+        .cert-card {
+            flex: 0 0 auto;
+            width: 280px;
+            height: 190px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            background: #fff;
+            cursor: pointer;
+            transition: var(--transition);
+        }
 
-.cert-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
+        .cert-card:hover {
+            transform: translateY(-3px) scale(1.02);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-lg);
+        }
 
-.carousel-arrow {
-    flex: 0 0 auto;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 1.5px solid var(--border-color);
-    background: #fff;
-    color: var(--primary);
-    font-size: 1.25rem;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: var(--shadow-sm);
-    transition: var(--transition);
-    font-family: inherit;
-}
+        .cert-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
 
-.carousel-arrow:hover:not(:disabled) {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-    transform: scale(1.06);
-}
+        .carousel-arrow {
+            flex: 0 0 auto;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border-color);
+            background: #fff;
+            color: var(--primary);
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            font-family: inherit;
+        }
 
-.carousel-arrow:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-}
+        .carousel-arrow:hover:not(:disabled) {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            transform: scale(1.06);
+        }
 
-.cert-modal {
-    display: none;
-    position: fixed;
-    z-index: 9999;
-    inset: 0;
-    background-color: rgba(7, 22, 38, 0.88);
-    backdrop-filter: blur(6px);
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.cert-modal.active {
-    display: flex;
-}
-
-.cert-modal img {
-    max-width: 90%;
-    max-height: 85vh;
-    border-radius: 12px;
-    border: 3px solid var(--accent);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
-    animation: zoomIn 0.25s ease;
-}
-
-.close-modal {
-    position: absolute;
-    top: 22px;
-    left: 30px;
-    color: #fff;
-    font-size: 38px;
-    font-weight: bold;
-    cursor: pointer;
-    line-height: 1;
-    transition: var(--transition);
-}
-
-.close-modal:hover {
-    color: var(--accent);
-}
-
-@keyframes zoomIn {
-    from { transform: scale(0.88); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
-}
-
-@media (max-width: 600px) {
-    .certificates-carousel-shell {
-        padding: 0.9rem 0.5rem;
-        gap: 0.4rem;
-    }
-    .carousel-arrow {
-        width: 36px;
-        height: 36px;
-        font-size: 1.05rem;
-    }
-    .cert-card {
-        width: 230px;
-        height: 155px;
-    }
-}
-        @keyframes scroll-right-to-left {
-            0% { transform: translate3d(0, 0, 0); }
-            100% { transform: translate3d(-50%, 0, 0); }
+        .carousel-arrow:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
         }
 
         .cert-modal {
@@ -899,6 +839,8 @@
             cursor: pointer;
             line-height: 1;
             transition: var(--transition);
+            background: transparent;
+            border: none;
         }
 
         .close-modal:hover {
@@ -976,7 +918,6 @@
             transform: translateY(0);
         }
 
-        /* Tablet & Laptop Adjustments */
         @media (max-width: 960px) {
             .hero-container, .grid-2, .lab-layout, .footer-grid {
                 grid-template-columns: 1fr;
@@ -989,7 +930,6 @@
             }
         }
 
-        /* Mobile Adjustments (<= 600px) */
         @media (max-width: 600px) {
             html {
                 font-size: 15px;
@@ -1027,6 +967,15 @@
             .m-cell {
                 font-size: 0.9rem;
             }
+            .certificates-carousel-shell {
+                padding: 0.9rem 0.5rem;
+                gap: 0.4rem;
+            }
+            .carousel-arrow {
+                width: 36px;
+                height: 36px;
+                font-size: 1.05rem;
+            }
             .cert-card {
                 width: 230px;
                 height: 155px;
@@ -1055,8 +1004,8 @@
                 <li><a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a></li>
             </ul>
             <div class="nav-actions">
-                <button class="lang-btn" id="langBtn">English</button>
-                <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+                <button type="button" class="lang-btn" id="langBtn">English</button>
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
             </div>
         </div>
         <div class="mobile-drawer" id="mobileDrawer">
@@ -1086,7 +1035,8 @@
                 </p>
                 <div class="hero-btns">
                     <a href="#risk-lab" class="btn-primary" data-ar="⚡ جرّب مختبر تقييم المخاطر" data-en="⚡ Try Interactive Risk Lab">⚡ جرّب مختبر تقييم المخاطر</a>
-<a href="cv.pdf" download="Haneen-Aldossary-CV.pdf" class="btn-outline" data-ar="📄 تحميل السيرة الذاتية (CV)" data-en="📄 Download CV (PDF)">📄 تحميل السيرة الذاتية (CV)</a>                </div>
+                    <a href="cv.pdf" download="Haneen-Aldossary-CV.pdf" class="btn-outline" data-ar="📄 تحميل السيرة الذاتية (CV)" data-en="📄 Download CV (PDF)">📄 تحميل السيرة الذاتية (CV)</a>
+                </div>
             </div>
 
             <div class="hero-card">
@@ -1127,9 +1077,9 @@
         </div>
 
         <div class="tabs-nav">
-            <button class="tab-btn active" data-tab="tab-edu" data-ar="🎓 المؤهل الجامعي" data-en="🎓 Education">🎓 المؤهل الجامعي</button>
-            <button class="tab-btn" data-tab="tab-clubs" data-ar="🏛️ الأندية الجامعية (3)" data-en="🏛️ University Clubs (3)">🏛️ الأندية الجامعية (3)</button>
-            <button class="tab-btn" data-tab="tab-vision" data-ar="🎯 الرؤية المهنية" data-en="🎯 Career Focus">🎯 الرؤية المهنية</button>
+            <button type="button" class="tab-btn active" data-tab="tab-edu" data-ar="🎓 المؤهل الجامعي" data-en="🎓 Education">🎓 المؤهل الجامعي</button>
+            <button type="button" class="tab-btn" data-tab="tab-clubs" data-ar="🏛️ الأندية الجامعية (3)" data-en="🏛️ University Clubs (3)">🏛️ الأندية الجامعية (3)</button>
+            <button type="button" class="tab-btn" data-tab="tab-vision" data-ar="🎯 الرؤية المهنية" data-en="🎯 Career Focus">🎯 الرؤية المهنية</button>
         </div>
 
         <div id="tab-edu" class="tab-panel active">
@@ -1236,17 +1186,17 @@
             <div class="lab-layout">
                 <div class="controls-panel">
                     <div class="form-group">
-                        <label data-ar="اختر سيناريو جاهز للتجربة:" data-en="Select a Preset Scenario:">اختر سيناريو جاهز للتجربة:</label>
+                        <label for="scenarioSelect" data-ar="اختر سيناريو جاهز للتجربة:" data-en="Select a Preset Scenario:">اختر سيناريو جاهز للتجربة:</label>
                         <select id="scenarioSelect">
-                            <option value="3,4" data-ar="انقطاع سلسلة الإمداد (Supply Chain Disruption)">انقطاع سلسلة الإمداد (Supply Chain Disruption)</option>
-                            <option value="5,5" data-ar="اختراق أمن المعلومات (Critical Cybersecurity Breach)">اختراق أمن المعلومات (Critical Cybersecurity Breach)</option>
-                            <option value="2,4" data-ar="مخالفة الامتثال التنظيمي (Regulatory Non-Compliance)">مخالفة الامتثال التنظيمي (Regulatory Non-Compliance)</option>
-                            <option value="2,2" data-ar="تأخر بسيط في توريد مستلزمات مكتبية (Minor Delay)">تأخر بسيط في توريد مستلزمات مكتبية (Minor Delay)</option>
+                            <option value="3,4" data-ar="انقطاع سلسلة الإمداد (Supply Chain Disruption)" data-en="Supply Chain Disruption">انقطاع سلسلة الإمداد (Supply Chain Disruption)</option>
+                            <option value="5,5" data-ar="اختراق أمن المعلومات (Critical Cybersecurity Breach)" data-en="Critical Cybersecurity Breach">اختراق أمن المعلومات (Critical Cybersecurity Breach)</option>
+                            <option value="2,4" data-ar="مخالفة الامتثال التنظيمي (Regulatory Non-Compliance)" data-en="Regulatory Non-Compliance">مخالفة الامتثال التنظيمي (Regulatory Non-Compliance)</option>
+                            <option value="2,2" data-ar="تأخر بسيط في توريد مستلزمات مكتبية (Minor Delay)" data-en="Minor Delay">تأخر بسيط في توريد مستلزمات مكتبية (Minor Delay)</option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label>
+                        <label for="likeSlider">
                             <span data-ar="احتمالية الحدوث (Likelihood):" data-en="Likelihood (1-5):">احتمالية الحدوث (Likelihood):</span>
                             <span id="likeText" style="color:var(--accent);">3 / 5</span>
                         </label>
@@ -1254,7 +1204,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>
+                        <label for="impSlider">
                             <span data-ar="شدة الأثر (Impact):" data-en="Impact (1-5):">شدة الأثر (Impact):</span>
                             <span id="impText" style="color:var(--accent);">4 / 5</span>
                         </label>
@@ -1266,7 +1216,7 @@
                     </div>
 
                     <div id="mitigationBox" class="mitigation-box">
-                        <strong>الإجراء الاستشاري المقترح:</strong> تفعيل خطة بديلة للموردين ومراجعة مؤشرات الإنذار المبكر أسبوعياً.
+                        <strong>الإجراء المقترح:</strong> تفعيل خطة تخفيف عاجلة، تنويع البدائل، ومراجعة أسبوعية مع الإدارة.
                     </div>
                 </div>
 
@@ -1290,9 +1240,9 @@
         <div class="grid-2">
             <div>
                 <div class="filter-btns">
-                    <button class="filter-btn active" data-filter="all" data-ar="الكل" data-en="All">الكل</button>
-                    <button class="filter-btn" data-filter="core" data-ar="قيادية واستشارية" data-en="Leadership & Consulting">قيادية واستشارية</button>
-                    <button class="filter-btn" data-filter="tech" data-ar="تقنية ولغات" data-en="Technical & Languages">تقنية ولغات</button>
+                    <button type="button" class="filter-btn active" data-filter="all" data-ar="الكل" data-en="All">الكل</button>
+                    <button type="button" class="filter-btn" data-filter="core" data-ar="قيادية واستشارية" data-en="Leadership & Consulting">قيادية واستشارية</button>
+                    <button type="button" class="filter-btn" data-filter="tech" data-ar="تقنية ولغات" data-en="Technical & Languages">تقنية ولغات</button>
                 </div>
 
                 <div id="skillsList">
@@ -1344,31 +1294,32 @@
     </section>
 
     <section id="certificates-gallery">
-    <div class="section-header">
-        <span class="section-subtitle" data-ar="استخدم السهمين للتنقل وانقر على أي شهادة لعرضها بالحجم الكامل" data-en="Use the arrows to scroll and click any certificate to view full size">استخدم السهمين للتنقل وانقر على أي شهادة لعرضها بالحجم الكامل</span>
-        <h2 class="section-title" data-ar="معرض الشهادات والانجازات" data-en="Certificates & Achievements Gallery">معرض الشهادات والانجازات</h2>
-    </div>
-
-    <div class="certificates-carousel-shell">
-        <button type="button" class="carousel-arrow" id="prevCertBtn" aria-label="Previous certificates">&#8594;</button>
-
-        <div class="certificates-viewport" id="certificatesViewport">
-            <div class="certificates-track" id="certificatesTrack">
-                <div class="cert-card"><img src="cert1.jpg" alt="شهادة 1"></div>
-                <div class="cert-card"><img src="cert2.jpg" alt="شهادة 2"></div>
-                <div class="cert-card"><img src="cert3.jpg" alt="شهادة 3"></div>
-                <div class="cert-card"><img src="cert4.jpg" alt="شهادة 4"></div>
-            </div>
+        <div class="section-header">
+            <span class="section-subtitle" data-ar="استخدم السهمين للتنقل وانقر على أي شهادة لعرضها بالحجم الكامل" data-en="Use the arrows to scroll and click any certificate to view full size">استخدم السهمين للتنقل وانقر على أي شهادة لعرضها بالحجم الكامل</span>
+            <h2 class="section-title" data-ar="معرض الشهادات والانجازات" data-en="Certificates & Achievements Gallery">معرض الشهادات والانجازات</h2>
         </div>
 
-        <button type="button" class="carousel-arrow" id="nextCertBtn" aria-label="Next certificates">&#8592;</button>
-    </div>
-</section>
+        <div class="certificates-carousel-shell">
+            <button type="button" class="carousel-arrow" id="prevCertBtn" aria-label="Previous certificates">&#8594;</button>
 
-<div class="cert-modal" id="certModal">
-    <span class="close-modal" id="closeModal">&times;</span>
-    <img id="modalImg" src="" alt="معاينة الشهادة">
-</div>
+            <div class="certificates-viewport" id="certificatesViewport">
+                <div class="certificates-track" id="certificatesTrack">
+                    <div class="cert-card"><img src="cert1.jpg" alt="شهادة 1"></div>
+                    <div class="cert-card"><img src="cert2.jpg" alt="شهادة 2"></div>
+                    <div class="cert-card"><img src="cert3.jpg" alt="شهادة 3"></div>
+                    <div class="cert-card"><img src="cert4.jpg" alt="شهادة 4"></div>
+                </div>
+            </div>
+
+            <button type="button" class="carousel-arrow" id="nextCertBtn" aria-label="Next certificates">&#8592;</button>
+        </div>
+    </section>
+
+    <div class="cert-modal" id="certModal">
+        <button type="button" class="close-modal" id="closeModal" aria-label="Close">&times;</button>
+        <img id="modalImg" src="" alt="معاينة الشهادة">
+    </div>
+
     <!-- Contact Footer -->
     <footer id="contact">
         <div class="footer-grid">
@@ -1381,11 +1332,11 @@
             <div>
                 <div class="contact-card">
                     <span class="ltr">📧 haneen_aldossary24@hotmail.com</span>
-                    <button class="copy-btn" onclick="copyText('haneen_aldossary24@hotmail.com')" data-ar="نسخ" data-en="Copy">نسخ</button>
+                    <button type="button" class="copy-btn" onclick="copyText('haneen_aldossary24@hotmail.com')" data-ar="نسخ" data-en="Copy">نسخ</button>
                 </div>
                 <div class="contact-card">
                     <span class="ltr">📱 (+966) 566-346-833</span>
-                    <button class="copy-btn" onclick="copyText('+966566346833')" data-ar="نسخ" data-en="Copy">نسخ</button>
+                    <button type="button" class="copy-btn" onclick="copyText('+966566346833')" data-ar="نسخ" data-en="Copy">نسخ</button>
                 </div>
                 <div class="contact-card">
                     <span data-ar="📍 الدمام، المنطقة الشرقية، السعودية" data-en="📍 Dammam, Eastern Province, Saudi Arabia">📍 الدمام، المنطقة الشرقية، السعودية</span>
@@ -1398,9 +1349,26 @@
     </footer>
 
     <script>
-        (function() {
-            let currentLang = 'ar';
+        let currentLang = 'ar';
 
+        function toggleExp(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.toggle('collapsed');
+        }
+
+        function copyText(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).catch(() => {});
+            }
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = document.documentElement.lang === 'ar' ? 'تم النسخ: ' + text : 'Copied: ' + text;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
             // Mobile Menu Drawer
             const menuToggle = document.getElementById('menuToggle');
             const mobileDrawer = document.getElementById('mobileDrawer');
@@ -1433,9 +1401,9 @@
                 if (!el) return;
 
                 if (isDeleting) {
-                    cIdx--;
+                    cIdx = Math.max(0, cIdx - 1);
                 } else {
-                    cIdx++;
+                    cIdx = Math.min(fullText.length, cIdx + 1);
                 }
                 el.textContent = fullText.substring(0, cIdx);
 
@@ -1457,7 +1425,8 @@
                 const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
                 const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
                 const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-                document.getElementById('scrollProgress').style.width = scrolled + '%';
+                const prog = document.getElementById('scrollProgress');
+                if (prog) prog.style.width = scrolled + '%';
             });
 
             // Tabs
@@ -1466,7 +1435,8 @@
                     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
                     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
                     this.classList.add('active');
-                    document.getElementById(this.getAttribute('data-tab')).classList.add('active');
+                    const targetPanel = document.getElementById(this.getAttribute('data-tab'));
+                    if (targetPanel) targetPanel.classList.add('active');
                 });
             });
 
@@ -1500,6 +1470,7 @@
             }
 
             function renderMatrix() {
+                if (!matrixGrid) return;
                 matrixGrid.innerHTML = '';
                 for (let l = 5; l >= 1; l--) {
                     for (let i = 1; i <= 5; i++) {
@@ -1519,12 +1490,15 @@
             }
 
             function updateRiskLab() {
+                if (!likeSlider || !impSlider) return;
                 const l = parseInt(likeSlider.value, 10);
                 const i = parseInt(impSlider.value, 10);
                 const score = l * i;
 
-                document.getElementById('likeText').textContent = l + ' / 5';
-                document.getElementById('impText').textContent = i + ' / 5';
+                const likeText = document.getElementById('likeText');
+                const impText = document.getElementById('impText');
+                if (likeText) likeText.textContent = l + ' / 5';
+                if (impText) impText.textContent = i + ' / 5';
 
                 document.querySelectorAll('.m-cell').forEach(c => c.classList.remove('selected'));
                 const target = document.getElementById('cell-' + l + '-' + i);
@@ -1532,6 +1506,8 @@
 
                 const scoreBox = document.getElementById('scoreBox');
                 const mitBox = document.getElementById('mitigationBox');
+                if (!scoreBox || !mitBox) return;
+
                 scoreBox.className = 'score-display ' + getSeverityClass(score);
 
                 if (currentLang === 'ar') {
@@ -1565,116 +1541,113 @@
                 }
             }
 
-            likeSlider.addEventListener('input', updateRiskLab);
-            impSlider.addEventListener('input', updateRiskLab);
-            scenarioSelect.addEventListener('change', function() {
-                const parts = this.value.split(',');
-                likeSlider.value = parts[0];
-                impSlider.value = parts[1];
-                updateRiskLab();
-            });
+            if (likeSlider) likeSlider.addEventListener('input', updateRiskLab);
+            if (impSlider) impSlider.addEventListener('input', updateRiskLab);
+            if (scenarioSelect) {
+                scenarioSelect.addEventListener('change', function() {
+                    const parts = this.value.split(',');
+                    likeSlider.value = parts[0];
+                    impSlider.value = parts[1];
+                    updateRiskLab();
+                });
+            }
 
             renderMatrix();
             updateRiskLab();
 
             // Language Toggle
-            document.getElementById('langBtn').addEventListener('click', function() {
-                currentLang = currentLang === 'ar' ? 'en' : 'ar';
-                document.documentElement.lang = currentLang;
-                document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-                this.textContent = currentLang === 'ar' ? 'English' : 'عربي';
+            const langBtn = document.getElementById('langBtn');
+            if (langBtn) {
+                langBtn.addEventListener('click', function() {
+                    currentLang = currentLang === 'ar' ? 'en' : 'ar';
+                    document.documentElement.lang = currentLang;
+                    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+                    this.textContent = currentLang === 'ar' ? 'English' : 'عربي';
 
-                document.querySelectorAll('[data-ar]').forEach(el => {
-                    el.textContent = el.getAttribute('data-' + currentLang);
+                    document.querySelectorAll('[data-ar]').forEach(el => {
+                        el.textContent = el.getAttribute('data-' + currentLang);
+                    });
+                    document.querySelectorAll('#scenarioSelect option').forEach(opt => {
+                        opt.textContent = opt.getAttribute('data-' + currentLang);
+                    });
+                    cIdx = 0;
+                    isDeleting = false;
+                    updateRiskLab();
                 });
-                document.querySelectorAll('#scenarioSelect option').forEach(opt => {
-                    opt.textContent = opt.getAttribute('data-' + currentLang);
+            }
+
+            // Certificates Carousel & Modal
+            const certViewport = document.getElementById('certificatesViewport');
+            const prevCertBtn = document.getElementById('prevCertBtn');
+            const nextCertBtn = document.getElementById('nextCertBtn');
+
+            function getScrollStep() {
+                const firstCard = certViewport ? certViewport.querySelector('.cert-card') : null;
+                const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : 280;
+                return Math.max(220, cardWidth + 16);
+            }
+
+            function updateCarouselArrows() {
+                if (!certViewport || !prevCertBtn || !nextCertBtn) return;
+                const maxScroll = certViewport.scrollWidth - certViewport.clientWidth;
+                if (maxScroll <= 2) {
+                    prevCertBtn.disabled = true;
+                    nextCertBtn.disabled = true;
+                    return;
+                }
+                const currentPos = Math.abs(certViewport.scrollLeft);
+                prevCertBtn.disabled = currentPos <= 2;
+                nextCertBtn.disabled = currentPos >= maxScroll - 2;
+            }
+
+            if (certViewport && prevCertBtn && nextCertBtn) {
+                prevCertBtn.addEventListener('click', () => {
+                    const step = getScrollStep();
+                    if (document.documentElement.dir === 'rtl') {
+                        certViewport.scrollBy({ left: step, behavior: 'smooth' });
+                    } else {
+                        certViewport.scrollBy({ left: -step, behavior: 'smooth' });
+                    }
                 });
-                cIdx = 0;
-                isDeleting = false;
-                updateRiskLab();
+
+                nextCertBtn.addEventListener('click', () => {
+                    const step = getScrollStep();
+                    if (document.documentElement.dir === 'rtl') {
+                        certViewport.scrollBy({ left: -step, behavior: 'smooth' });
+                    } else {
+                        certViewport.scrollBy({ left: step, behavior: 'smooth' });
+                    }
+                });
+
+                certViewport.addEventListener('scroll', updateCarouselArrows, { passive: true });
+                window.addEventListener('resize', updateCarouselArrows);
+                updateCarouselArrows();
+            }
+
+            const certModal = document.getElementById('certModal');
+            const modalImg = document.getElementById('modalImg');
+            const closeModal = document.getElementById('closeModal');
+
+            document.querySelectorAll('.cert-card img').forEach(img => {
+                img.addEventListener('click', () => {
+                    if (modalImg && certModal) {
+                        modalImg.src = img.src;
+                        certModal.classList.add('active');
+                    }
+                });
             });
 
-const certViewport = document.getElementById('certificatesViewport');
-const prevCertBtn = document.getElementById('prevCertBtn');
-const nextCertBtn = document.getElementById('nextCertBtn');
-
-function getScrollStep() {
-    const firstCard = certViewport ? certViewport.querySelector('.cert-card') : null;
-    const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : 280;
-    return Math.max(220, cardWidth + 16);
-}
-
-function updateCarouselArrows() {
-    if (!certViewport || !prevCertBtn || !nextCertBtn) return;
-    const maxScroll = certViewport.scrollWidth - certViewport.clientWidth;
-    if (maxScroll <= 2) {
-        prevCertBtn.disabled = true;
-        nextCertBtn.disabled = true;
-        return;
-    }
-    const currentPos = Math.abs(certViewport.scrollLeft);
-    prevCertBtn.disabled = currentPos <= 2;
-    nextCertBtn.disabled = currentPos >= maxScroll - 2;
-}
-
-if (certViewport && prevCertBtn && nextCertBtn) {
-    prevCertBtn.addEventListener('click', () => {
-        const step = getScrollStep();
-        if (document.documentElement.dir === 'rtl') {
-            certViewport.scrollBy({ left: step, behavior: 'smooth' });
-        } else {
-            certViewport.scrollBy({ left: -step, behavior: 'smooth' });
-        }
-    });
-
-    nextCertBtn.addEventListener('click', () => {
-        const step = getScrollStep();
-        if (document.documentElement.dir === 'rtl') {
-            certViewport.scrollBy({ left: -step, behavior: 'smooth' });
-        } else {
-            certViewport.scrollBy({ left: step, behavior: 'smooth' });
-        }
-    });
-
-    certViewport.addEventListener('scroll', updateCarouselArrows, { passive: true });
-    window.addEventListener('resize', updateCarouselArrows);
-    updateCarouselArrows();
-}
-
-const certModal = document.getElementById('certModal');
-const modalImg = document.getElementById('modalImg');
-const closeModal = document.getElementById('closeModal');
-
-document.querySelectorAll('.cert-card img').forEach(img => {
-    img.addEventListener('click', () => {
-        modalImg.src = img.src;
-        certModal.classList.add('active');
-    });
-});
-
-closeModal.addEventListener('click', () => certModal.classList.remove('active'));
-certModal.addEventListener('click', (e) => {
-    if (e.target === certModal) certModal.classList.remove('active');
-});
-
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') certModal.classList.remove('active');
-});
-        function toggleExp(id) {
-            const el = document.getElementById(id);
-            el.style.display = (el.style.display === 'none') ? 'block' : 'none';
-        }
-
-        function copyText(text) {
-            if (navigator.clipboard) {
-                navigator.clipboard.writeText(text);
+            if (closeModal && certModal) {
+                closeModal.addEventListener('click', () => certModal.classList.remove('active'));
+                certModal.addEventListener('click', (e) => {
+                    if (e.target === certModal) certModal.classList.remove('active');
+                });
             }
-            const toast = document.getElementById('toast');
-            toast.textContent = document.documentElement.lang === 'ar' ? 'تم النسخ: ' + text : 'Copied: ' + text;
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 2500);
-        }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && certModal) certModal.classList.remove('active');
+            });
+        });
     </script>
 </body>
 </html>
