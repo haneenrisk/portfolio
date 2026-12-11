@@ -708,64 +708,157 @@
             height: 100%;
             border-radius: 10px;
         }
+.certificates-carousel-shell {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 1rem;
+    background: var(--bg-card);
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+}
 
-        /* --- Certificates Marquee & Lightbox --- */
-        .certificates-marquee-wrapper {
-            width: 100%;
-            overflow: hidden;
-            padding: 1.5rem 0;
-            background: var(--bg-card);
-            border-radius: 16px;
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-sm);
-            position: relative;
-        }
+.certificates-viewport {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 0.35rem 0.15rem;
+}
 
-        .certificates-track {
-            display: flex;
-            flex-wrap: nowrap;
-            width: max-content;
-            direction: ltr;
-            animation: scroll-right-to-left 28s linear infinite;
-            will-change: transform;
-        }
+.certificates-viewport::-webkit-scrollbar {
+    display: none;
+}
 
-        .certificates-marquee-wrapper:hover .certificates-track {
-            animation-play-state: paused;
-        }
+.certificates-track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 1rem;
+    width: max-content;
+}
 
-        .cert-group {
-            display: flex;
-            flex-shrink: 0;
-        }
+.cert-card {
+    flex: 0 0 auto;
+    width: 280px;
+    height: 190px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    background: #fff;
+    cursor: pointer;
+    transition: var(--transition);
+}
 
-        .cert-card {
-            flex: 0 0 auto;
-            width: 280px;
-            height: 190px;
-            margin-right: 16px;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 2px solid var(--border-color);
-            box-shadow: var(--shadow-sm);
-            background: #fff;
-            cursor: pointer;
-            transition: var(--transition);
-        }
+.cert-card:hover {
+    transform: translateY(-3px) scale(1.02);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lg);
+}
 
-        .cert-card:hover {
-            transform: scale(1.04);
-            border-color: var(--accent);
-            box-shadow: var(--shadow-lg);
-        }
+.cert-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
 
-        .cert-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
+.carousel-arrow {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-color);
+    background: #fff;
+    color: var(--primary);
+    font-size: 1.25rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    font-family: inherit;
+}
 
+.carousel-arrow:hover:not(:disabled) {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    transform: scale(1.06);
+}
+
+.carousel-arrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.cert-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background-color: rgba(7, 22, 38, 0.88);
+    backdrop-filter: blur(6px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.cert-modal.active {
+    display: flex;
+}
+
+.cert-modal img {
+    max-width: 90%;
+    max-height: 85vh;
+    border-radius: 12px;
+    border: 3px solid var(--accent);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    animation: zoomIn 0.25s ease;
+}
+
+.close-modal {
+    position: absolute;
+    top: 22px;
+    left: 30px;
+    color: #fff;
+    font-size: 38px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    transition: var(--transition);
+}
+
+.close-modal:hover {
+    color: var(--accent);
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.88); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 600px) {
+    .certificates-carousel-shell {
+        padding: 0.9rem 0.5rem;
+        gap: 0.4rem;
+    }
+    .carousel-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 1.05rem;
+    }
+    .cert-card {
+        width: 230px;
+        height: 155px;
+    }
+}
         @keyframes scroll-right-to-left {
             0% { transform: translate3d(0, 0, 0); }
             100% { transform: translate3d(-50%, 0, 0); }
@@ -1502,48 +1595,72 @@
                 updateRiskLab();
             });
 
+const certViewport = document.getElementById('certificatesViewport');
+const prevCertBtn = document.getElementById('prevCertBtn');
+const nextCertBtn = document.getElementById('nextCertBtn');
 
-            // Certificates Marquee Seamless Fill & Lightbox Modal
-            const certTrack = document.querySelector('.certificates-track');
-            const firstGroup = certTrack ? certTrack.querySelector('.cert-group') : null;
-            if (certTrack && firstGroup) {
-                const wrapperWidth = certTrack.parentElement.offsetWidth || window.innerWidth;
-                let groupWidth = firstGroup.scrollWidth;
-                let safety = 0;
-                while (groupWidth > 0 && groupWidth < wrapperWidth && safety < 6) {
-                    Array.from(firstGroup.children).forEach(card => {
-                        firstGroup.appendChild(card.cloneNode(true));
-                    });
-                    groupWidth = firstGroup.scrollWidth;
-                    safety++;
-                }
-                const secondGroup = certTrack.querySelectorAll('.cert-group')[1];
-                if (secondGroup) {
-                    secondGroup.innerHTML = firstGroup.innerHTML;
-                }
-            }
+function getScrollStep() {
+    const firstCard = certViewport ? certViewport.querySelector('.cert-card') : null;
+    const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : 280;
+    return Math.max(220, cardWidth + 16);
+}
 
-            const certModal = document.getElementById('certModal');
-            const modalImg = document.getElementById('modalImg');
-            const closeModal = document.getElementById('closeModal');
+function updateCarouselArrows() {
+    if (!certViewport || !prevCertBtn || !nextCertBtn) return;
+    const maxScroll = certViewport.scrollWidth - certViewport.clientWidth;
+    if (maxScroll <= 2) {
+        prevCertBtn.disabled = true;
+        nextCertBtn.disabled = true;
+        return;
+    }
+    const currentPos = Math.abs(certViewport.scrollLeft);
+    prevCertBtn.disabled = currentPos <= 2;
+    nextCertBtn.disabled = currentPos >= maxScroll - 2;
+}
 
-            document.querySelectorAll('.cert-card img').forEach(img => {
-                img.addEventListener('click', () => {
-                    modalImg.src = img.src;
-                    certModal.classList.add('active');
-                });
-            });
+if (certViewport && prevCertBtn && nextCertBtn) {
+    prevCertBtn.addEventListener('click', () => {
+        const step = getScrollStep();
+        if (document.documentElement.dir === 'rtl') {
+            certViewport.scrollBy({ left: step, behavior: 'smooth' });
+        } else {
+            certViewport.scrollBy({ left: -step, behavior: 'smooth' });
+        }
+    });
 
-            closeModal.addEventListener('click', () => certModal.classList.remove('active'));
-            certModal.addEventListener('click', (e) => {
-                if (e.target === certModal) certModal.classList.remove('active');
-            });
+    nextCertBtn.addEventListener('click', () => {
+        const step = getScrollStep();
+        if (document.documentElement.dir === 'rtl') {
+            certViewport.scrollBy({ left: -step, behavior: 'smooth' });
+        } else {
+            certViewport.scrollBy({ left: step, behavior: 'smooth' });
+        }
+    });
 
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') certModal.classList.remove('active');
-            });
-        })();
+    certViewport.addEventListener('scroll', updateCarouselArrows, { passive: true });
+    window.addEventListener('resize', updateCarouselArrows);
+    updateCarouselArrows();
+}
 
+const certModal = document.getElementById('certModal');
+const modalImg = document.getElementById('modalImg');
+const closeModal = document.getElementById('closeModal');
+
+document.querySelectorAll('.cert-card img').forEach(img => {
+    img.addEventListener('click', () => {
+        modalImg.src = img.src;
+        certModal.classList.add('active');
+    });
+});
+
+closeModal.addEventListener('click', () => certModal.classList.remove('active'));
+certModal.addEventListener('click', (e) => {
+    if (e.target === certModal) certModal.classList.remove('active');
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') certModal.classList.remove('active');
+});
         function toggleExp(id) {
             const el = document.getElementById(id);
             el.style.display = (el.style.display === 'none') ? 'block' : 'none';
