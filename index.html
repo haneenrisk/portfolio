@@ -1250,40 +1250,32 @@
         </div>
     </section>
 
-    <!-- Certificates Marquee Section -->
     <section id="certificates-gallery">
-        <div class="section-header">
-            <span class="section-subtitle" data-ar="انقر على أي شهادة لعرضها بالحجم الكامل" data-en="Click any certificate to view full size">انقر على أي شهادة لعرضها بالحجم الكامل</span>
-            <h2 class="section-title" data-ar="معرض الشهادات والاعتمادات" data-en="Certificates & Accreditations Gallery">معرض الشهادات والاعتمادات</h2>
-        </div>
-
-        <div class="certificates-marquee-wrapper">
-            <div class="certificates-track">
-                <!-- المجموعة الأولى: ضعي أسماء صور الشهادات هنا -->
-                <div class="cert-group">
-                    <div class="cert-card"><img src="cert1.jpg" alt="شهادة 1"></div>
-                    <div class="cert-card"><img src="cert2.jpg" alt="شهادة 2"></div>
-                    <div class="cert-card"><img src="cert3.jpg" alt="شهادة 3"></div>
-                    <div class="cert-card"><img src="cert4.jpg" alt="شهادة 4"></div>
-                </div>
-
-                <!-- المجموعة الثانية: كرري نفس أسماء الصور هنا بنفس الترتيب لضمان الحركة المستمرة دون فراغات -->
-                <div class="cert-group" aria-hidden="true">
-                    <div class="cert-card"><img src="cert1.jpg" alt="شهادة 1"></div>
-                    <div class="cert-card"><img src="cert2.jpg" alt="شهادة 2"></div>
-                    <div class="cert-card"><img src="cert3.jpg" alt="شهادة 3"></div>
-                    <div class="cert-card"><img src="cert4.jpg" alt="شهادة 4"></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Lightbox Modal for Certificates -->
-    <div class="cert-modal" id="certModal">
-        <span class="close-modal" id="closeModal">&times;</span>
-        <img id="modalImg" src="" alt="معاينة الشهادة">
+    <div class="section-header">
+        <span class="section-subtitle" data-ar="استخدم السهمين للتنقل وانقر على أي شهادة لعرضها بالحجم الكامل" data-en="Use the arrows to scroll and click any certificate to view full size">استخدم السهمين للتنقل وانقر على أي شهادة لعرضها بالحجم الكامل</span>
+        <h2 class="section-title" data-ar="معرض الشهادات والانجازات" data-en="Certificates & Achievements Gallery">معرض الشهادات والانجازات</h2>
     </div>
 
+    <div class="certificates-carousel-shell">
+        <button type="button" class="carousel-arrow" id="prevCertBtn" aria-label="Previous certificates">&#8594;</button>
+
+        <div class="certificates-viewport" id="certificatesViewport">
+            <div class="certificates-track" id="certificatesTrack">
+                <div class="cert-card"><img src="cert1.jpg" alt="شهادة 1"></div>
+                <div class="cert-card"><img src="cert2.jpg" alt="شهادة 2"></div>
+                <div class="cert-card"><img src="cert3.jpg" alt="شهادة 3"></div>
+                <div class="cert-card"><img src="cert4.jpg" alt="شهادة 4"></div>
+            </div>
+        </div>
+
+        <button type="button" class="carousel-arrow" id="nextCertBtn" aria-label="Next certificates">&#8592;</button>
+    </div>
+</section>
+
+<div class="cert-modal" id="certModal">
+    <span class="close-modal" id="closeModal">&times;</span>
+    <img id="modalImg" src="" alt="معاينة الشهادة">
+</div>
     <!-- Contact Footer -->
     <footer id="contact">
         <div class="footer-grid">
